@@ -5,6 +5,10 @@
   "type": "module",
   "license": "MIT",
   "author": "Jimmy Tucker",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jeeem/chunk-reload.git"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
