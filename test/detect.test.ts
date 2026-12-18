@@ -1,0 +1,34 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { CHUNK_LOAD_MESSAGES, isChunkLoadFailure } from "../src/detect.ts";
+
+/** Strings browsers and webpack use when a JS chunk 404s after a deploy. */
+const KNOWN_CHUNK_LOAD_MESSAGES = [
+  "Loading chunk",
+  "Failed to fetch dynamically imported module",
+  "error loading dynamically imported module",
+  "Importing a module script failed",
+] as const;
+
+test("chunk-load message list matches the known strings", () => {
+  assert.deepEqual([...CHUNK_LOAD_MESSAGES], [...KNOWN_CHUNK_LOAD_MESSAGES]);
+});
+
+test("each known chunk-load string is detected", () => {
+  for (const marker of KNOWN_CHUNK_LOAD_MESSAGES) {
+    assert.equal(isChunkLoadFailure(new Error(`before ${marker} after`)), true);
+    assert.equal(isChunkLoadFailure({ message: marker }), true);
+  }
+  assert.equal(isChunkLoadFailure({ name: "ChunkLoadError" }), true);
+  assert.equal(
+    isChunkLoadFailure({ reason: new Error("Loading chunk 9 failed") }),
+    true,
+  );
+  assert.equal(
+    isChunkLoadFailure({ error: { message: "Importing a module script failed." } }),
+    true,
+  );
+  assert.equal(isChunkLoadFailure("Loading chunk"), true);
+  assert.equal(isChunkLoadFailure(new Error("Failed to fetch")), false);
+  assert.equal(isChunkLoadFailure({ name: "TypeError", message: "x" }), false);
+});

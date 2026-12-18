@@ -1,0 +1,34 @@
+{
+  "name": "chunk-reload",
+  "version": "0.0.1",
+  "description": "Reload a browser tab once when a JavaScript chunk 404s after a deploy.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Jimmy Tucker",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./install": {
+      "types": "./dist/install-entry.d.ts",
+      "import": "./dist/install-entry.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "prepare": "tsc",
+    "prepublishOnly": "npm test",
+    "test": "node --test test/detect.test.ts"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2"
+  }
+}

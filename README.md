@@ -1,0 +1,63 @@
+# chunk-reload
+
+After a deploy, a browser tab whose JavaScript chunk 404s reloads once and picks up the new build.
+
+People already search for this: `ChunkLoadError: Loading chunk`.
+
+## Install
+
+```ts
+import "chunk-reload/install"
+```
+
+## Where it runs
+
+The code lives in the frontend bundle only. It is not a backend. You can set an optional static meta tag `name="deploy-id"`, or set `window.__CHUNK_RELOAD_DEPLOY_ID`. There is no database.
+
+```html
+<meta name="deploy-id" content="2026-12-16.1" />
+```
+
+## Start
+
+The listener is an afternoon. To run the demo:
+
+```bash
+cd demo
+npm install
+npm run dev
+```
+
+Click "Simulate missing chunk". The page reloads once.
+
+## v0
+
+v0 listens for a failed chunk and reloads one time. It does not add framework plugins or telemetry.
+
+One reload only covers a tab one deploy behind.
+
+## Behavior
+
+- sessionStorage key: `chunk-reload:once` (set to `1` before the reload)
+- Listens for `error` and `unhandledrejection`
+- Reloads when the error name is `ChunkLoadError`, or when the message includes any of:
+  - `Loading chunk`
+  - `Failed to fetch dynamically imported module`
+  - `error loading dynamically imported module`
+  - `Importing a module script failed`
+- Before reload, stores previous and next deploy ids as JSON in sessionStorage under `chunk-reload:deploy`
+- If `chunk-reload:once` is already set, it does not reload again
+- If `window` is missing (SSR), `installChunkReload` returns without attaching listeners
+
+## First session
+
+1. At the repo root, run `npm install`.
+2. Run `npm run build`.
+3. Change into the demo with `cd demo`.
+4. Run `npm install`.
+5. Run `npm run dev`.
+6. Open the local page Vite prints.
+7. Click "Simulate missing chunk" once.
+8. Confirm the page reloads and the line shows `Reload flag:` plus a value.
+9. Click the button again and confirm the page does not reload.
+10. Read `src/install.ts`.
