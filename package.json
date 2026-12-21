@@ -5,6 +5,14 @@
   "type": "module",
   "license": "MIT",
   "author": "Jimmy Tucker",
+  "keywords": [
+    "chunk-load-error",
+    "ChunkLoadError",
+    "deploy",
+    "vite",
+    "webpack",
+    "dynamic-import"
+  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/jeeem/chunk-reload.git"
