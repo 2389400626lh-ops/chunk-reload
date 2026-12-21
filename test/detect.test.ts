@@ -32,3 +32,8 @@ test("each known chunk-load string is detected", () => {
   assert.equal(isChunkLoadFailure(new Error("Failed to fetch")), false);
   assert.equal(isChunkLoadFailure({ name: "TypeError", message: "x" }), false);
 });
+
+test("detects a named chunk-load error in a rejection reason", () => {
+  assert.equal(isChunkLoadFailure({ reason: { name: "ChunkLoadError" } }), true);
+  assert.equal(isChunkLoadFailure({ reason: { name: "TypeError" } }), false);
+});
