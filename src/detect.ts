@@ -3,6 +3,7 @@ export const CHUNK_LOAD_MESSAGES = [
   "Failed to fetch dynamically imported module",
   "error loading dynamically imported module",
   "Importing a module script failed",
+  "Unable to preload CSS for",
 ] as const;
 
 function readName(error: unknown): string {

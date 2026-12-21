@@ -8,6 +8,7 @@ const KNOWN_CHUNK_LOAD_MESSAGES = [
   "Failed to fetch dynamically imported module",
   "error loading dynamically imported module",
   "Importing a module script failed",
+  "Unable to preload CSS for",
 ] as const;
 
 test("chunk-load message list matches the known strings", () => {
@@ -36,4 +37,12 @@ test("each known chunk-load string is detected", () => {
 test("detects a named chunk-load error in a rejection reason", () => {
   assert.equal(isChunkLoadFailure({ reason: { name: "ChunkLoadError" } }), true);
   assert.equal(isChunkLoadFailure({ reason: { name: "TypeError" } }), false);
+});
+
+test("detects Vite CSS preload failures without matching unrelated errors", () => {
+  const error = new Error("Unable to preload CSS for /assets/App-BBLnt7oG.css");
+  assert.equal(isChunkLoadFailure(error), true);
+  assert.equal(isChunkLoadFailure({ reason: error }), true);
+  assert.equal(isChunkLoadFailure(new Error("Failed to fetch")), false);
+  assert.equal(isChunkLoadFailure(new TypeError()), false);
 });
