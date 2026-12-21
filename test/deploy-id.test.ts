@@ -75,8 +75,18 @@ test("stores previous and current deploy IDs before reloading", async (t) => {
     assertReloadRecord("release-1", "release-2");
   });
 
+  for (const raw of ["not json", "null", "42", "{}", '{"next":5}']) {
+    await t.test(`reloads and replaces an invalid deploy record: ${raw}`, () => {
+      store.clear();
+      store.set(deployKey, raw);
+      meta = new FakeMetaElement("release-3");
+      assertReloadRecord(null, "release-3");
+    });
+  }
+
   await t.test("records null for a missing current deploy ID and still reloads", () => {
     store.clear();
+    meta = null;
     delete fakeWindow.__CHUNK_RELOAD_DEPLOY_ID;
     assertReloadRecord(null, null);
   });
