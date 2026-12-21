@@ -40,11 +40,11 @@ One reload only covers a tab one deploy behind.
 
 - sessionStorage key: `chunk-reload:once` (set to `1` before the reload)
 - Listens for `error` and `unhandledrejection`
-- Reloads when the error name is `ChunkLoadError`, or when the message includes any of:
-  - `Loading chunk`
-  - `Failed to fetch dynamically imported module`
-  - `error loading dynamically imported module`
-  - `Importing a module script failed`
+- Reloads for these chunk-load failures:
+  - **webpack:** error name `ChunkLoadError` or a message containing `Loading chunk`.
+  - **Vite and other native dynamic imports:** a browser message containing
+    `Failed to fetch dynamically imported module`, `error loading dynamically imported module`,
+    or `Importing a module script failed`.
 - Before reload, stores previous and next deploy ids as JSON in sessionStorage under `chunk-reload:deploy`
 - If `chunk-reload:once` is already set, it does not reload again
 - If `window` is missing (SSR), `installChunkReload` returns without attaching listeners
