@@ -120,6 +120,45 @@ It shares the same one-reload guard and options as the global installer. Call
 
 See the [framework recipes](docs/framework-recipes.md) for Next.js, Vue 3, Nuxt, SvelteKit and Angular.
 
+### React helpers
+
+`chunk-reload/react` needs React 18 or newer. `react` is an optional peer dependency, so the core package and `chunk-reload/install` still have no dependencies.
+
+`useChunkReload(options?)` installs the listener when the component mounts and removes it on unmount. It takes the same options as `installChunkReload` and returns a function that uninstalls early. It does nothing during server rendering.
+
+```tsx
+import { useChunkReload } from "chunk-reload/react"
+
+export function App() {
+  useChunkReload()
+  return <Routes />
+}
+```
+
+`ChunkReloadBoundary` is an error boundary for `React.lazy()` chunk failures that React catches during rendering. A matching error runs the same one-reload guard as the global listener. A reload that already ran, a blocked `sessionStorage`, or an unrelated error never reloads again and renders `fallback` instead.
+
+```tsx
+import { lazy, Suspense } from "react"
+import { ChunkReloadBoundary } from "chunk-reload/react"
+
+const Settings = lazy(() => import("./Settings"))
+
+<ChunkReloadBoundary fallback={(error) => <p>Could not load this page. Please refresh.</p>}>
+  <Suspense fallback={null}>
+    <Settings />
+  </Suspense>
+</ChunkReloadBoundary>
+```
+
+Props:
+
+- `fallback`: a node, or a function that receives the error. If omitted, the error is rethrown to the next boundary.
+- `match`: the same custom check as `installChunkReload({ match })`.
+- `deployId`: record this value as the next deploy ID instead of the meta tag or `window.__CHUNK_RELOAD_DEPLOY_ID`.
+- `storageKey`: use another `sessionStorage` key for the one-reload guard. The default is `chunk-reload:once`.
+
+While a reload is starting, the boundary renders nothing.
+
 Common error messages this handles:
 - `TypeError: Failed to fetch dynamically imported module`
 - `TypeError: error loading dynamically imported module`
