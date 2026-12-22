@@ -118,6 +118,8 @@ const stop = installVueRouterChunkReload(router)
 It shares the same one-reload guard and options as the global installer. Call
 `stop()` to remove the router handler. The adapter adds no runtime dependencies.
 
+See the [Vue Router guide](docs/vue.md) for lazy routes, cleanup and build plugins.
+
 See the [framework recipes](docs/framework-recipes.md) for Next.js, Vue 3, Nuxt, SvelteKit and Angular.
 
 ### React helpers
