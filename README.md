@@ -159,6 +159,8 @@ Props:
 
 While a reload is starting, the boundary renders nothing.
 
+See the [React guide](docs/react.md) for Strict Mode, lazy route recovery and deploy IDs.
+
 Common error messages this handles:
 - `TypeError: Failed to fetch dynamically imported module`
 - `TypeError: error loading dynamically imported module`
