@@ -119,6 +119,19 @@ The code lives in the frontend bundle only. It is not a backend. You can set an 
 window.__CHUNK_RELOAD_DEPLOY_ID = "2026-12-16.2"
 ```
 
+After a reload, read the recorded `{ previous, next }` deploy transition safely with `readDeployTransition()`:
+
+```ts
+import { readDeployTransition } from "chunk-reload"
+
+const transition = readDeployTransition()
+if (transition) {
+  console.log("Reloaded from", transition.previous, "to", transition.next)
+}
+```
+
+It returns `null` safely in SSR, when `sessionStorage` is blocked or missing, or when the stored entry is absent or invalid.
+
 Before reloading, the listener writes a JSON object with shape `{"previous": string | null, "next": string | null}` to `sessionStorage` under `chunk-reload:deploy`:
 
 ```ts
