@@ -93,6 +93,18 @@ installChunkReload({
 
 `match` runs only when built-in detection misses an error. Returning `true` uses the same one-reload guard. If `match` throws, the error is ignored.
 
+To run synchronous cleanup or save local state right before the reload, pass `onBeforeReload`:
+
+```ts
+installChunkReload({
+  onBeforeReload: ({ error, previousDeployId, nextDeployId }) => {
+    localStorage.setItem("last-reload", JSON.stringify({ previousDeployId, nextDeployId }))
+  },
+})
+```
+
+`onBeforeReload` runs once after the sessionStorage guard is written and right before `location.reload()`. If it throws, the error is ignored and the reload still runs.
+
 To classify an error in your own logger without installing the reload listener,
 import `isChunkLoadFailure` from the package root. It returns a boolean and does
 not reload the page:
