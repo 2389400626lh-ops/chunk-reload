@@ -3,9 +3,17 @@ import { isChunkLoadFailure } from "./detect.js";
 const ONCE_KEY = "chunk-reload:once";
 const DEPLOY_KEY = "chunk-reload:deploy";
 
+export interface BeforeReloadContext {
+  error: unknown;
+  previousDeployId: string | null;
+  nextDeployId: string | null;
+}
+
 export interface ChunkReloadOptions {
   /** Check errors missed by the built-in detector. Thrown errors count as non-matches. */
   match?: (error: unknown) => boolean;
+  /** Optional synchronous callback run right before location.reload(). Thrown errors are ignored. */
+  onBeforeReload?: (context: BeforeReloadContext) => void;
 }
 
 declare global {
@@ -92,14 +100,21 @@ function reloadOnce(error: unknown, options?: ChunkReloadOptions): boolean {
       return false;
     }
   }
+  let previous: string | null;
+  let next: string | null;
   try {
     if (sessionStorage.getItem(ONCE_KEY)) return false;
-    const previous = previousDeployId();
-    const next = readDeployId();
+    previous = previousDeployId();
+    next = readDeployId();
     sessionStorage.setItem(DEPLOY_KEY, JSON.stringify({ previous, next }));
     sessionStorage.setItem(ONCE_KEY, "1");
   } catch {
     return false;
+  }
+  try {
+    options?.onBeforeReload?.({ error, previousDeployId: previous, nextDeployId: next });
+  } catch {
+    // A failing callback must not prevent the reload.
   }
   location.reload();
   return true;
