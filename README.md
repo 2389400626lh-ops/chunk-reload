@@ -76,6 +76,24 @@ installer or `enabled: false` to disable both changes.
 
 See the [Webpack and Rspack plugin guide](docs/webpack-plugin.md) for both configs and migration from manual setup.
 
+### Proactive version polling (`chunk-reload/version`)
+
+To show a soft update banner before a user hits a stale chunk 404, import `startVersionCheck` from `chunk-reload/version`:
+
+```ts
+import { startVersionCheck } from "chunk-reload/version"
+
+const stop = startVersionCheck({
+  url: "/version.json",
+  intervalMs: 60_000,
+  onUpdateAvailable: ({ current, latest }) => {
+    console.log(`New deploy available: ${current} -> ${latest}`)
+  },
+})
+```
+
+Polling uses `fetch(url, { cache: "no-store" })`, reads `deployId` or `version` from JSON (falling back to `ETag` when the baseline also comes from `ETag`), pauses while the tab is hidden, ignores transient network errors, and returns a `stop()` cleanup function.
+
 ### Bundler setup
 
 Import it once at the top of your client entry point:
