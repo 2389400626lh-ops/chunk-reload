@@ -314,3 +314,5 @@ See the [CDN and web server caching guide](docs/cdn-caching.md) for recommended 
 See the [error monitoring guide](docs/error-monitoring.md) for logging recovered chunk errors with your own logger.
 
 See the [bfcache, stale tabs, and Service Worker caches guide](docs/bfcache-and-service-workers.md) for why a single reload can still leave a tab on stale chunks and how to configure caching so it recovers.
+
+See the [Content Security Policy (CSP) guide](docs/csp.md) for running `chunk-reload` and its Vite, Webpack, and Rspack plugins under strict `script-src 'self'` policies.
