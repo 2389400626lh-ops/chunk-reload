@@ -71,9 +71,13 @@ try {
         [
           'import { installChunkReload } from "chunk-reload";',
           'import "chunk-reload/install";',
+          'import { startVersionCheck } from "chunk-reload/version";',
           'const off = installChunkReload();',
           'if (typeof off !== "function") throw new Error("expected noop uninstall function");',
           "off();",
+          'const stopVersion = startVersionCheck({ onUpdateAvailable: () => {} });',
+          'if (typeof stopVersion !== "function") throw new Error("expected noop stop function");',
+          "stopVersion();",
         ].join("\n"),
       ],
       { cwd: dir, stdio: "inherit" },
@@ -90,7 +94,21 @@ try {
         : "";
       writeFileSync(
         join(dir, "check.ts"),
-        'import { installChunkReload } from "chunk-reload";\nconst stop: () => void = installChunkReload();\nstop();\n' + webpackCheck,
+        [
+          'import { installChunkReload } from "chunk-reload";',
+          'import {',
+          '  startVersionCheck,',
+          '  type VersionCheckOptions,',
+          '  type VersionUpdate,',
+          '} from "chunk-reload/version";',
+          "const stop: () => void = installChunkReload();",
+          "stop();",
+          "const onUpdateAvailable = (_update: VersionUpdate) => {};",
+          "const versionOptions: VersionCheckOptions = { onUpdateAvailable };",
+          "const stopVersion: () => void = startVersionCheck(versionOptions);",
+          "stopVersion();",
+          "",
+        ].join("\n") + webpackCheck,
       );
       writeFileSync(
         join(dir, "tsconfig.json"),
