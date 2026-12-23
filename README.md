@@ -96,6 +96,18 @@ Polling uses `fetch(url, { cache: "no-store" })`, reads `deployId` or `version` 
 
 See the [version polling guide](docs/version.md) for deployment setup, caching and an update banner.
 
+### Service Worker and Workbox recovery (`chunk-reload/sw`)
+
+If your app uses a Service Worker that may hold a stale `index.html` or precache manifest, use `installServiceWorkerChunkReload` from `chunk-reload/sw` so active registrations check for updates and message any waiting worker (`{ type: "SKIP_WAITING" }` by default) before the single guarded reload:
+
+```ts
+import { installServiceWorkerChunkReload } from "chunk-reload/sw"
+
+const uninstall = installServiceWorkerChunkReload()
+```
+
+It safely no-ops in SSR or browsers without `navigator.serviceWorker`, ignores rejected `getRegistrations()` / `update()` calls, and preserves the one-reload `sessionStorage` guard.
+
 ### Bundler setup
 
 Import it once at the top of your client entry point:
