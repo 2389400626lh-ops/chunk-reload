@@ -87,6 +87,10 @@
     "./angular": {
       "types": "./dist/angular.d.ts",
       "import": "./dist/angular.js"
+    },
+    "./rollup": {
+      "types": "./dist/rollup.d.ts",
+      "import": "./dist/rollup.js"
     }
   },
   "typesVersions": {
@@ -126,7 +130,8 @@
     "vue-router": ">=4.0.0",
     "react": ">=18.0.0",
     "next": "*",
-    "@angular/core": "*"
+    "@angular/core": "*",
+    "rollup": ">=3.0.0"
   },
   "peerDependenciesMeta": {
     "vite": {
@@ -151,6 +156,9 @@
       "optional": true
     },
     "@angular/core": {
+      "optional": true
+    },
+    "rollup": {
       "optional": true
     }
   }

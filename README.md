@@ -76,6 +76,22 @@ installer or `enabled: false` to disable both changes.
 
 See the [Webpack and Rspack plugin guide](docs/webpack-plugin.md) for both configs and migration from manual setup.
 
+### Rollup client builds (`chunk-reload/rollup`)
+
+Add the Rollup plugin to inject a deterministic deploy ID (into entry chunks and any emitted `.html` assets) and prepend `chunk-reload/install`:
+
+```ts
+import { chunkReloadRollupPlugin } from "chunk-reload/rollup"
+
+export default {
+  input: "src/main.js",
+  output: { dir: "dist", format: "es" },
+  plugins: [chunkReloadRollupPlugin()],
+}
+```
+
+See the [Rollup plugin guide](docs/rollup-plugin.md) for options (`deployId`, `install`, `injectMeta`, `defineGlobal`, `enabled`).
+
 ### Proactive version polling (`chunk-reload/version`)
 
 To show a soft update banner before a user hits a stale chunk 404, import `startVersionCheck` from `chunk-reload/version`:
